@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@preline/preline@2.0.0/dist/preline.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <base target="_self">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .profile-header {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        .dark .profile-header {
+            background: linear-gradient(135deg, #0c4a6e 0%, #082f49 100%);
+        }
+        .profile-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .profile-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .info-card {
+            border-left: 3px solid #0284c7;
+        }
+        .dark .info-card {
+            border-left-color: #38bdf8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-full">
+    <div class="min-h-full">
+        <!-- Header -->
+        <header class="profile-header py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="flex items-center space-x-4 mb-6 md:mb-0">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" 
+                                 alt="Profile" 
+                                 class="w-16 h-16 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-md">
+                            <button class="absolute bottom-0 right-0 bg-primary-600 text-white rounded-full p-1.5 hover:bg-primary-700 transition">
+                                <i class="fas fa-pencil-alt text-xs"></i>
+                            </button>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">John Michael Doe</h1>
+                            <p class="text-primary-700 dark:text-primary-100">Computer Science • 3rd Year</p>
+                        </div>
+                    </div>
+                    <button id="change-password-btn" class="flex items-center px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition shadow-md">
+                        <i class="fas fa-lock mr-2"></i> Change Password
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Personal Information Card -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 profile-card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Personal Information</h2>
+                            <button class="text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300">
+                                <i class="fas fa-pencil-alt"></i> Edit
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">First Name</p>
+                                <p class="font-medium text-gray-900 dark:text-white">John</p>
+                            </div>
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Middle Name</p>
+                                <p class="font-medium text-gray-900 dark:text-white">Michael</p>
+                            </div>
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Last Name</p>
+                                <p class="font-medium text-gray-900 dark:text-white">Doe</p>
+                            </div>
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Date of Birth</p>
+                                <p class="font-medium text-gray-900 dark:text-white">January 15, 1995</p>
+                            </div>
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Gender</p>
+                                <p class="font-medium text-gray-900 dark:text-white">Male</p>
+                            </div>
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Age</p>
+                                <p class="font-medium text-gray-900 dark:text-white">28</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information Card -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 profile-card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Contact Information</h2>
+                            <button class="text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300">
+                                <i class="fas fa-pencil-alt"></i> Edit
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Address</p>
+                                <p class="font-medium text-gray-900 dark:text-white">123 Main Street, City, Country</p>
+                            </div>
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Phone Number</p>
+                                <p class="font-medium text-gray-900 dark:text-white">+1 (555) 123-4567</p>
+                            </div>
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Email</p>
+                                <p class="font-medium text-gray-900 dark:text-white">john.doe@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Information Card -->
+                <div class="space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 profile-card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Academic Information</h2>
+                            <button class="text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300">
+                                <i class="fas fa-pencil-alt"></i> Edit
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Course</p>
+                                <p class="font-medium text-gray-900 dark:text-white">Computer Science</p>
+                            </div>
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Year Level</p>
+                                <p class="font-medium text-gray-900 dark:text-white">3rd Year</p>
+                            </div>
+                            <div class="info-card pl-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Student ID</p>
+                                <p class="font-medium text-gray-900 dark:text-white">CS-2020-12345</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Card -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 profile-card">
+                        <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">Quick Actions</h2>
+                        <div class="space-y-3">
+                            <button class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-lg transition">
+                                <span class="text-gray-700 dark:text-gray-300">
+                                    <i class="fas fa-id-card mr-2"></i> View ID Card
+                                </span>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </button>
+                            <button class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-lg transition">
+                                <span class="text-gray-700 dark:text-gray-300">
+                                    <i class="fas fa-calendar-alt mr-2"></i> View Schedule
+                                </span>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </button>
+                            <button class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-lg transition">
+                                <span class="text-gray-700 dark:text-gray-300">
+                                    <i class="fas fa-book mr-2"></i> View Grades
+                                </span>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Theme toggle
+        const themeToggleBtn = document.createElement('button');
+        themeToggleBtn.id = 'theme-toggle';
+        themeToggleBtn.className = 'fixed bottom-6 right-6 bg-white dark:bg-gray-800 p-3 rounded-full shadow-lg z-50';
+        themeToggleBtn.innerHTML = '<i class="fas fa-moon dark:hidden"></i><i class="fas fa-sun hidden dark:block"></i>';
+        document.body.appendChild(themeToggleBtn);
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        // Change password button
+        document.getElementById('change-password-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            // In a real app, this would open a modal or navigate to password change page
+            alert('Password change functionality would open here');
+        });
+
+        // Prevent default anchor behavior
+        document.querySelectorAll('a').forEach(anchor => {
+            anchor.addEventListener('click', e => e.preventDefault());
+        });
+    </script>
+</body>
+</html>

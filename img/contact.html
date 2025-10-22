@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+    <link rel="stylesheet" href="contact.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>
+            <img src="StudLogo.png" alt="Monitor Logo" class="logo">
+            DVC Computer Laboratory
+        </h1>
+        <nav>
+            <ul>
+                <li><a href="eme.html">Dashboard</a></li>
+                <li><a href="studprof.html">User Profile</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button>Logout</button></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="outer-container">
+        <div class="contact-container">
+            <!-- Info Section -->
+            <div class="info-section">
+                <h2>Have questions or need help?</h2>
+                <p>Reach out to the Computer Lab team, and we’ll assist you as soon as possible!</p>
+                <div class="contact-info">
+                    <p><i class="fas fa-user"></i> <strong>Mr. Angelo Rivera</strong></p>
+                    <p><i class="fas fa-clock"></i> Mon–Fri, 8 AM – 5 PM</p>
+                    <p><i class="fas fa-envelope"></i> Email: <a href="mailto:angelo.rivera@school.edu">angelo.rivera@school.edu</a></p>
+                    <p><i class="fas fa-phone"></i> Phone: <a href="tel:1234567890">(123) 456-7890</a></p>
+                </div>
+            </div>
+
+            <!-- Form Section -->
+            <div class="form-section">
+                <h2>Contact Me!</h2>
+                <form>
+                    <input type="text" id="full-name" placeholder="Full Name" required>
+                    <input type="email" id="email-address" placeholder="Email Address" required>
+                    <input type="text" id="phone-number" placeholder="Phone Number" required>
+                    <input type="text" id="email-subject" placeholder="Email Subject" required>
+                    <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

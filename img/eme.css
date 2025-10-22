@@ -1,0 +1,370 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+}
+/*---------------------------Header Navagation  Start------------------------------*/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #111; 
+    border: 2px solid #333; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+}
+
+header h1 {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+header h1 .logo {
+    width: 90px; 
+    height: auto;
+    margin-right: 5px;
+}
+nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+nav ul li {
+    margin-left: 15px;
+}
+nav ul li button {
+    padding: 5px 10px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+nav ul li button:hover {
+    background-color: #555;
+    transform: scale(1.05);
+}
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    padding: 5px 10px;
+    border: 2px solid transparent; 
+    border-radius: 5px;
+    transition: all 0.3s ease; 
+}
+nav ul li a:hover {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, 0.1); 
+    color: #fff;
+}
+nav ul li a:active {
+    border-color: #555;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+/*---------------------------Header Navagation End------------------------------*/
+
+.section {
+    margin: 20px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 5px;
+}
+/*-------------------------------------------Status Start--------------------------------------------*/
+.status {
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #111; 
+    border-radius: 10px; 
+    max-width: 1300px; 
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1); 
+}
+
+.status h2 {
+    font-family: 'Fredoka', sans-serif; 
+    font-size: 3rem; 
+    color: #fff; 
+    margin-bottom: 20px;
+    text-align: center; 
+}
+
+/* Status Boxes */
+.status-boxes {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.status-box {
+    background-color: #000000;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    flex: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.status-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.status-box p {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Space between icon and text */
+}
+
+.status-box i {
+    color: #007bff; /* Blue color for icons */
+    t-size: 1.5rem; /* Icon size */
+}
+
+
+.status-box .status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-box .status-indicator.active {
+    background-color: #28a745;
+}
+
+.status-box .status-indicator.inactive {
+    background-color: #dc3545; 
+}
+/*-----------------------------------------Status End------------------------------------------------*/
+
+/*-----------------------------------------Computer Availability Start------------------------------------------------*/
+.computer-availability {
+    margin: 30px auto; 
+    padding: 30px;
+    background-color: #111; 
+    border-radius: 15px; 
+    max-width: 1300px; 
+    box-shadow: 0 6px 12px rgba(255, 255, 255, 0.15); 
+  
+}
+
+.computer-availability h2 {
+    font-family: 'Fredoka', sans-serif; 
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.computer-availability h3 {
+    font-size: 1.8rem;
+    color: #555; 
+    margin-bottom: 25px;
+}
+
+.computer-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); 
+    gap: 15px; 
+    justify-content: center;
+}
+
+.computer-list button {
+    padding: 15px 20px;
+    background-color: #333; 
+    color: #fff;
+    border: none;
+    border-radius: 10px; 
+    font-size: 1rem; 
+    font-weight: bold; 
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s; 
+    box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+}
+
+.computer-list button:hover {
+    background-color: #555;
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 10px rgba(255, 255, 255, 0.2);
+}
+
+.computer-list button:active {
+    transform: translateY(0); 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+
+@media (max-width: 768px) {
+    .computer-availability h2 {
+        font-size: 2rem;
+    }
+
+    .computer-availability h3 {
+        font-size: 1.5rem; 
+    }
+
+    .computer-list button {
+        font-size: 0.9rem; 
+        padding: 10px 15px; 
+    }
+}
+
+
+@media (max-width: 480px) {
+    .computer-availability {
+        padding: 20px; 
+    }
+
+    .computer-list {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); 
+    }
+
+    .computer-list button {
+        font-size: 0.8rem; 
+        padding: 8px 10px; 
+    }
+}
+/*-----------------------------------------Computer Availability End------------------------------------------------*/
+
+/*-----------------------------------------History Start------------------------------------------------*/
+.history {
+    margin: 30px auto; 
+    padding: 20px;
+    background-color: #111; 
+    border-radius: 10px; 
+    max-width: 1300px; 
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.history h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem; 
+    color: #fff; 
+    margin-bottom: 20px;
+}
+
+.history input {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd; 
+    border-radius: 5px; 
+    font-size: 1rem;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1); 
+}
+
+.history input:focus {
+    border-color: #fff; 
+    outline: none; 
+    box-shadow: 0 0 5px rgba(60, 66, 72, 0.5); 
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse; 
+    margin-top: 20px;
+    font-size: 1rem; 
+    color: #333; 
+}
+
+th, td {
+    border: 1px solid #fff; 
+    padding: 12px;
+    text-align: center; 
+}
+
+th {
+    background-color: #333; 
+    color: #ffffff; 
+    font-weight: bold; 
+}
+
+tr:nth-child(even) {
+    background-color: #363535; 
+}
+
+tr:hover {
+    background-color: #333; 
+}
+
+td {
+    font-size: 0.9rem; 
+    color: #ddd;
+}
+/*-----------------------------------------Feedback Start------------------------------------------------*/
+.feedback p {
+    margin-top: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+.feedback {
+    margin: 30px auto; 
+    padding: 20px;
+    background-color: #111; 
+    border-radius: 10px; 
+    max-width: 1300px;
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.feedback h2 {
+    font-family: 'Fredoka', sans-serif; 
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.feedback textarea {
+    width: 98%;
+    height: 150px;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    font-size: 1rem;
+    resize: none;
+    background-color: #222;
+    color: #fff; 
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+.feedback textarea:focus {
+    border-color: #555; 
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5); 
+}
+
+.feedback button {
+    padding: 10px 20px;
+    background-color: #333; 
+    color: #fff; 
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+}
+    
+
+.feedback button:hover {
+    background-color: #555; 
+    transform: translateY(-2px); 
+}
+
+.feedback button:active {
+    transform: translateY(0); 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}

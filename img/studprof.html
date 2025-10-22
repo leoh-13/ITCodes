@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="studprof.css">
+    <title>User Profile</title>
+</head>
+<body>
+
+    <header>
+        <h1>
+            <img src="StudLogo.png" alt="Monitor Logo" class="logo">
+            DVC Computer Laboratory
+        </h1>
+        <nav>
+            <ul>
+                <li><a href="eme.html">Dashboard</a></li>
+                <li><a href="studprof.html">User Profile</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button>Logout</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="user-profile">
+            <div class="profile-header">
+                <h1 class="user-profile-title">USER PROFILE</h1>
+                <div class="profile-pic" id="profile-pic">
+                    <img src="default-avatar.png" alt="Profile Picture">
+                </div>
+                <div id="profile-pic-buttons" style="display: none;">
+                    <button id="save-pic">Save</button>
+                    <button id="cancel-pic">Cancel</button>
+                </div>
+                <h2 id="user-name">John Doe</h2>
+                <button class="edit">Edit Profile</button>
+                <button class="cancel-edit" style="display: none;">Cancel</button>
+                <button class="change-password">Change Password</button>
+            </div>
+        </section>
+        
+        <section class="profile-info">
+            <div class="profile-info-box">
+                <h3>Profile Info</h3>
+                <div class="profile-info-grid">
+                    <!-- Left Column -->
+                    <div class="profile-info-left">
+                        <p><strong>Last Name:</strong> <span class="editable" data-field="lastName">Doe</span></p>
+                        <p><strong>First Name:</strong> <span class="editable" data-field="firstName">John</span></p>
+                        <p><strong>Middle Name:</strong> <span class="editable" data-field="middleName">Smith</span></p>
+                        <p><strong>Date of Birth:</strong> <span class="editable" data-field="dob">Jan 1, 1990</span></p>
+                        <p><strong>Gender:</strong> <span class="editable" data-field="gender">Male</span></p>
+                        <p><strong>Age:</strong> <span class="editable" data-field="age">35</span></p>
+                    </div>
+                    <!-- Right Column -->
+                    <div class="profile-info-right">
+                        <p><strong>ID Number:</strong> <span class="editable" data-field="idNumber">123456</span></p>
+                        <p><strong>Course:</strong> <span class="editable" data-field="course">Computer Science</span></p>
+                        <p><strong>Year Level:</strong> <span class="editable" data-field="yearLevel">4th Year</span></p>
+                        <p><strong>Address:</strong> <span class="editable" data-field="address">123 Main St, City</span></p>
+                        <p><strong>Phone Number:</strong> <span class="editable" data-field="phoneNumber">123-456-7890</span></p>
+                        <p><strong>Email:</strong> <span class="editable" data-field="email">john.doe@example.com</span></p>
+                    </div>
+                </div>
+                <button id="save-profile" style="display: none;">Save</button>
+            </div>
+        </section>
+        
+        <!-- Change Password Modal -->
+        <div id="password-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Change Password</h3>
+                <form id="password-form">
+                    <input type="password" placeholder="Current Password" required>
+                    <input type="password" placeholder="New Password" required>
+                    <input type="password" placeholder="Confirm Password" required>
+                    <button type="submit">Update Password</button>
+                    <button type="button" id="cancel-password">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- File Input for Profile Picture -->
+    <input type="file" id="file-input" style="display: none;" accept="image/*">
+    <script src="studprof.js"></script>
+</body>
+</html>

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | ComputerLab Monitoring System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="userfo.css">
+    <style>
+    /* Table styles */
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    .table thead tr {
+        background-color: #f5f5f5;
+        border-bottom: 2px solid #ddd;
+    }
+    .table th {
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+        color: #333;
+    }
+    .table tbody tr {
+        border-bottom: 1px solid #eee;
+        transition: background-color 0.2s;
+    }
+    .table tbody tr:hover {
+        background-color: #f9f9f9;
+    }
+    .table td {
+        padding: 12px;
+        color: #555;
+    }
+    .approve-btn {
+        padding: 6px 16px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-right: 8px;
+        font-size: 14px;
+    }
+    .approve-btn:hover {
+        background-color: #45a049;
+    }
+    .delete-btn {
+        padding: 6px 16px;
+        background-color: #f44336;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    .delete-btn:hover {
+        background-color: #da190b;
+    }
+    /* Ensure both Approve and Deny buttons are visible */
+    .actions-cell { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .table th:nth-child(8), .table td:nth-child(8) { width: 220px; }
+    /* Computer grid styling */
+    .admin-computer-item {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 16px;
+        text-align: center;
+        transition: all 0.3s;
+        position: relative;
+    }
+    .admin-computer-item:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }
+    .admin-computer-item .computer-icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+    }
+    .admin-computer-item .computer-icon.available {
+        color: #4CAF50;
+    }
+    .admin-computer-item .computer-icon.in-use {
+        color: #ff9800;
+    }
+    .admin-computer-item .computer-icon.maintenance {
+        color: #f44336;
+    }
+    .admin-computer-item .computer-name {
+        display: block;
+        font-weight: bold;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+    .admin-computer-item .computer-status {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+    .admin-computer-item .computer-status.available {
+        color: #4CAF50;
+    }
+    .admin-computer-item .computer-status.in-use {
+        color: #ff9800;
+    }
+    .admin-computer-item .computer-user {
+        font-size: 11px;
+        color: #666;
+        margin-bottom: 8px;
+        display: block;
+    }
+    .logout-computer-btn {
+        padding: 4px 12px;
+        background-color: #f44336;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        width: 100%;
+    }
+    .logout-computer-btn:hover {
+        background-color: #da190b;
+    }
+    .logout-computer-btn:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+    .set-duration-btn {
+        padding: 4px 12px;
+        background-color: #2196F3;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        width: 100%;
+        margin-bottom: 4px;
+    }
+    .set-duration-btn:hover {
+        background-color: #1976D2;
+    }
+    .set-duration-btn:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+    /* Duration Modal */
+    .duration-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+    }
+    .duration-modal-content {
+        background-color: white;
+        margin: 15% auto;
+        padding: 20px;
+        border-radius: 8px;
+        width: 300px;
+        text-align: center;
+    }
+    .duration-modal h3 {
+        margin-top: 0;
+        color: #333;
+    }
+    .duration-input {
+        width: 100%;
+        padding: 8px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+    }
+    .duration-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 15px;
+    }
+    .duration-buttons button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    .duration-save {
+        background-color: #4CAF50;
+        color: white;
+    }
+    .duration-cancel {
+        background-color: #f44336;
+        color: white;
+    }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <i class="fas fa-laptop-code logo-icon"></i>
+            <span class="logo-text">ComputerLab Monitoring System</span>
+        </div>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="user-profile" id="userProfile">
+                <img src="/LAB_Website3/img/cedpic.jpg" alt="User" class="sidebar-avatar" id="headerAvatar">
+                <div class="dropdown-menu" id="dropdownMenu" style="display: none;">
+                    <button id="myProfileBtn" class="dropdown-item">My Profile</button>
+                    <button id="logoutBtn" class="dropdown-item">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-profile">
+            <img src="img/cedpic.jpg" alt="User" class="sidebar-avatar" id="sidebarAvatar">
+            <h3 class="sidebar-username" id="sidebarUsername">Admin</h3>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-item active" id="nav-dashboard">
+                <i class="fas fa-tachometer-alt menu-icon"></i>
+                <span class="menu-text">Dashboard</span>
+            </div>
+            <div class="menu-item" id="nav-manage-create">
+                <i class="fas fa-user-plus menu-icon"></i>
+                <span class="menu-text">Create Student Account</span>
+            </div>
+            <div class="menu-item" id="nav-pending-requests-link">
+                <i class="fas fa-clock menu-icon"></i>
+                <span class="menu-text">Pending Requests</span>
+            </div>
+            <div class="menu-item" id="nav-session-history">
+                <i class="fas fa-history menu-icon"></i>
+                <span class="menu-text">Session History</span>
+            </div>
+            <div class="menu-item" id="nav-support-requests">
+                <i class="fas fa-headset menu-icon"></i>
+                <span class="menu-text">Support Requests</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <!-- Dashboard Section with Computer Grid -->
+        <section id="dashboard-section" class="content-section" style="display: block;">
+            <div class="page-header">
+                <h1 class="page-title">Admin Dashboard - Computer Management</h1>
+            </div>
+            
+            <!-- Computer Status Section -->
+            <div class="status-section">
+                <div class="section-header">
+                    <h2 class="section-title">Computer Status</h2>
+                    <button class="btn btn-success" id="refresh-computers-btn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+
+                <!-- Room A -->
+                <div class="room" data-room="A">
+                    <h3 class="room-title">Room A</h3>
+                    <div class="status-grid" id="room-a-grid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Room B -->
+                <div class="room" data-room="B">
+                    <h3 class="room-title">Room B</h3>
+                    <div class="status-grid" id="room-b-grid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Student Account Section -->
+        <section id="manage-users-section" class="content-section" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Create Student Account</h1>
+            </div>
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Create Student Account</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="create-student-form">
+                            <div class="form-group">
+                                <label for="studentFirstName">First Name</label>
+                                <input type="text" id="studentFirstName" name="first_name" placeholder="First Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentLastName">Last Name</label>
+                                <input type="text" id="studentLastName" name="last_name" placeholder="Last Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentEmail">Email</label>
+                                <input type="email" id="studentEmail" name="email" placeholder="Email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentPassword">Password</label>
+                                <input type="password" id="studentPassword" name="password" placeholder="Password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pending Requests Section -->
+        <section id="pending-requests-section" class="content-section" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Pending Requests</h1>
+            </div>
+            <div class="container">
+                <!-- Login Requests -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Pending Student Approvals</h2>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Student</th>
+                                    <th>Email</th>
+                                    <th>PC</th>
+                                    <th>Room</th>
+                                    <th>Duration (min)</th>
+                                    <th>Submitted</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pendingTableBody">
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                        <div id="pendingEmpty" style="display:none; margin-top:20px; padding:20px; text-align:center; color:#666; background:#f9f9f9; border-radius:8px;">
+                            No pending login requests at the moment.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Extension Requests -->
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-header">
+                        <h2>Time Extension Requests</h2>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Student</th>
+                                    <th>Email</th>
+                                    <th>PC</th>
+                                    <th>Room</th>
+                                    <th>Additional Time</th>
+                                    <th>Submitted</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="extensionTableBody">
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                        <div id="extensionEmpty" style="display:none; margin-top:20px; padding:20px; text-align:center; color:#666; background:#f9f9f9; border-radius:8px;">
+                            No pending extension requests at the moment.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Session History Section -->
+        <section id="session-history-section" class="content-section" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Session History</h1>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Active Sessions</h2>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Session ID</th>
+                                <th>Student</th>
+                                <th>PC</th>
+                                <th>Room</th>
+                                <th>Start</th>
+                                <th>Ends</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activeSessionsBody">
+                        </tbody>
+                    </table>
+                    <div id="activeSessionsEmpty" style="display:none; margin-top:20px; padding:20px; text-align:center; color:#666; background:#f9f9f9; border-radius:8px;">No active sessions.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Requests Section -->
+        <section id="support-requests-section" class="content-section" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Support Requests</h1>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Support Tickets</h2>
+                </div>
+                <div class="card-body">
+                    <p>Support requests will be displayed here.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Duration Modal -->
+    <div id="durationModal" class="duration-modal">
+        <div class="duration-modal-content">
+            <h3>Set Session Duration</h3>
+            <p>Computer: <span id="durationPcId"></span> - Room <span id="durationRoom"></span></p>
+            <input type="number" id="durationInput" class="duration-input" placeholder="Duration in minutes" min="1" max="480">
+            <div class="duration-buttons">
+                <button class="duration-save" onclick="saveDuration()">Save</button>
+                <button class="duration-cancel" onclick="closeDurationModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin-specific JavaScript -->
+    <script>
+    // Fetch computers from backend and render
+    async function renderAdminComputerGrid() {
+        const gridA = document.getElementById('room-a-grid');
+        const gridB = document.getElementById('room-b-grid');
+        if (!gridA || !gridB) return;
+        
+        gridA.innerHTML = '';
+        gridB.innerHTML = '';
+
+        try {
+            // First sync computer status to ensure accuracy
+            await fetch('sync_computer_status.php');
+            
+            const res = await fetch('admin_list_computers.php');
+            if (!res.ok) throw new Error('Server ' + res.status);
+            const data = await res.json();
+
+            // Group by room, ensure default 12 slots per room shown
+            const roomA = {};
+            const roomB = {};
+            (Array.isArray(data) ? data : []).forEach(c => {
+                const key = (c.pc_id || '').toString();
+                const entry = {
+                    id: key,
+                    room: c.room || 'A',
+                    status: c.status || 'Available',
+                    user: c.user_name || '------'
+                };
+                if (entry.room === 'B') roomB[key] = entry; else roomA[key] = entry;
+            });
+
+            const renderRoom = (grid, roomKey, dict) => {
+                for (let i = 1; i <= 12; i++) {
+                    const pcId = `PC-${String(i).padStart(3, '0')}`;
+                    const comp = dict[pcId] || { id: pcId, room: roomKey, status: 'Available', user: '------' };
+            const item = document.createElement('div');
+            item.className = 'admin-computer-item';
+            const statusClass = comp.status.toLowerCase().replace(/ /g, '-');
+            item.innerHTML = `
+                <i class="fas fa-desktop computer-icon ${statusClass}"></i>
+                <span class="computer-name">${comp.id}</span>
+                        <span class="computer-status ${statusClass}">${comp.status}</span>
+                        <span class="computer-user">User: ${comp.user || '------'}</span>
+                        <button class="set-duration-btn" data-room="${roomKey}" data-pc="${comp.id}" ${comp.status !== 'In Use' ? 'disabled' : ''}>
+                            <i class="fas fa-clock"></i> Set Duration
+                        </button>
+                        <button class="logout-computer-btn" data-room="${roomKey}" data-pc="${comp.id}" ${comp.status !== 'In Use' ? 'disabled' : ''}>
+                    <i class="fas fa-sign-out-alt"></i> Force Logout
+                </button>
+            `;
+                    grid.appendChild(item);
+                }
+            };
+
+            renderRoom(gridA, 'A', roomA);
+            renderRoom(gridB, 'B', roomB);
+
+        document.querySelectorAll('.logout-computer-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const room = this.dataset.room;
+                const pcId = this.dataset.pc;
+                forceLogoutComputer(room, pcId);
+            });
+        });
+
+            document.querySelectorAll('.set-duration-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const room = this.dataset.room;
+                    const pcId = this.dataset.pc;
+                    showDurationModal(room, pcId);
+                });
+            });
+            
+        } catch (e) {
+            console.error('Failed to load computers', e);
+        }
+    }
+
+
+    // Duration Modal
+    function showDurationModal(room, pcId) {
+        const modal = document.getElementById('durationModal');
+        const pcSpan = document.getElementById('durationPcId');
+        const roomSpan = document.getElementById('durationRoom');
+        const durationInput = document.getElementById('durationInput');
+        
+        pcSpan.textContent = pcId;
+        roomSpan.textContent = room;
+        durationInput.value = '60'; // Default 60 minutes
+        modal.style.display = 'block';
+        
+        // Store current PC/Room for the save action
+        modal.dataset.pcId = pcId;
+        modal.dataset.room = room;
+    }
+
+    function closeDurationModal() {
+        document.getElementById('durationModal').style.display = 'none';
+    }
+
+    async function saveDuration() {
+        const modal = document.getElementById('durationModal');
+        const pcId = modal.dataset.pcId;
+        const room = modal.dataset.room;
+        const duration = document.getElementById('durationInput').value;
+        
+        if (!duration || duration < 1) {
+            alert('Please enter a valid duration (minimum 1 minute)');
+            return;
+        }
+        
+        try {
+            const res = await fetch('admin_set_duration.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `pc_id=${encodeURIComponent(pcId)}&room=${encodeURIComponent(room)}&duration=${encodeURIComponent(duration)}`
+            });
+            const data = await res.json();
+            if (res.ok && data && data.success) {
+                alert(`Duration updated to ${duration} minutes for ${pcId}`);
+                closeDurationModal();
+                renderAdminComputerGrid();
+            } else {
+                alert('Failed to update duration: ' + (data && data.error ? data.error : 'server error'));
+            }
+        } catch (e) {
+            console.error(e);
+            alert('Request failed.');
+        }
+    }
+
+    // Force logout via backend
+    async function forceLogoutComputer(room, pcId) {
+        if (!confirm(`Are you sure you want to force logout ${pcId}?`)) return;
+        try {
+            const res = await fetch('admin_force_logout.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `pc_id=${encodeURIComponent(pcId)}&room=${encodeURIComponent(room)}`
+            });
+            const data = await res.json();
+            if (res.ok && data && data.success) {
+            alert(`${pcId} has been logged out successfully!`);
+                renderAdminComputerGrid();
+            } else {
+                alert('Force logout failed.');
+            }
+        } catch (e) {
+            console.error(e);
+            alert('Request failed.');
+        }
+    }
+
+    // Navigation handler
+    document.addEventListener('DOMContentLoaded', function() {
+        const navDashboard = document.getElementById('nav-dashboard');
+        const navCreate = document.getElementById('nav-manage-create');
+        const navPending = document.getElementById('nav-pending-requests-link');
+        const navHistory = document.getElementById('nav-session-history');
+        const navSupport = document.getElementById('nav-support-requests');
+        const refreshBtn = document.getElementById('refresh-computers-btn');
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            
+            const section = document.getElementById(sectionId);
+            if (section) section.style.display = 'block';
+        }
+
+        if (navDashboard) navDashboard.addEventListener('click', function() {
+            this.classList.add('active');
+            showSection('dashboard-section');
+            renderAdminComputerGrid();
+        });
+
+        if (navCreate) navCreate.addEventListener('click', function() {
+            this.classList.add('active');
+            showSection('manage-users-section');
+        });
+
+        if (navPending) navPending.addEventListener('click', function() {
+            this.classList.add('active');
+            showSection('pending-requests-section');
+            loadPendingRequests();
+            loadExtensionRequests();
+        });
+
+        if (navHistory) navHistory.addEventListener('click', function() {
+            this.classList.add('active');
+            showSection('session-history-section');
+            loadActiveSessions();
+        });
+
+        if (navSupport) navSupport.addEventListener('click', function() {
+            this.classList.add('active');
+            showSection('support-requests-section');
+        });
+
+        if (refreshBtn) refreshBtn.addEventListener('click', function() {
+            renderAdminComputerGrid();
+            alert('Computer status refreshed!');
+        });
+
+        // Initial render
+        renderAdminComputerGrid();
+        
+        
+        
+        // Cleanup expired sessions every 30 seconds (DISABLED - too aggressive)
+        // setInterval(async () => {
+        //     try {
+        //         await fetch('cleanup_expired_sessions.php');
+        //     } catch (e) {
+        //         console.error('Cleanup failed:', e);
+        //     }
+        // }, 30000);
+
+        // Create Student Form Handler
+        const createForm = document.getElementById('create-student-form');
+        if (createForm) {
+            createForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+
+                try {
+                    const res = await fetch('create_student.php', { method: 'POST', body: formData });
+                    const text = await res.text();
+
+                    if (!res.ok) {
+                        alert('Server error: ' + res.status + ' — ' + text);
+                        return;
+                    }
+
+                    if (text.trim() === 'success') {
+                        alert('Student account created successfully!');
+                        this.reset();
+                    } else {
+                        alert('Error: ' + text);
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Request failed: ' + err.message);
+                }
+            });
+        }
+
+        // Load Pending Requests
+        async function loadPendingRequests() {
+            const tbody = document.getElementById('pendingTableBody');
+            const empty = document.getElementById('pendingEmpty');
+            
+            if (!tbody) return;
+            
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Loading...</td></tr>';
+            empty.style.display = 'none';
+
+            try {
+                const res = await fetch('get_pending_logins.php');
+                if (!res.ok) throw new Error('Server ' + res.status);
+                const data = await res.json();
+                
+                tbody.innerHTML = '';
+                
+                if (!Array.isArray(data) || data.length === 0) {
+                    empty.style.display = 'block';
+                    return;
+                }
+
+                data.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${row.id}</td>
+                        <td>${escapeHtml(row.first_name)} ${escapeHtml(row.last_name)}</td>
+                        <td>${escapeHtml(row.email)}</td>
+                        <td>${escapeHtml(row.computer_id)}</td>
+                        <td>${escapeHtml(row.room)}</td>
+                        <td>${row.duration_minutes}</td>
+                        <td>${row.created_at}</td>
+                        <td><div class="actions-cell">
+                            <button data-id="${row.id}" class="approve-btn">Approve</button>
+                            <button data-id="${row.id}" class="delete-btn">Deny</button>
+                        </div></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                tbody.querySelectorAll('.approve-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        btn.disabled = true; btn.textContent = 'Approving...';
+                        await approveLoginRequest(btn.dataset.id).finally(() => { btn.disabled = false; btn.textContent = 'Approve'; });
+                    });
+                });
+                tbody.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        btn.disabled = true; btn.textContent = 'Denying...';
+                        await denyLoginRequest(btn.dataset.id).finally(() => { btn.disabled = false; btn.textContent = 'Deny'; });
+                    });
+                });
+
+            } catch (err) {
+                console.error('Failed loading pending', err);
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                empty.textContent = 'Failed to load pending requests: ' + err.message;
+            }
+        }
+
+        async function approveLoginRequest(requestId) {
+            if (!confirm('Approve this login request?')) return;
+            try {
+                const res = await fetch('approve_request.php', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+                    body: 'request_id=' + encodeURIComponent(requestId)
+                });
+                const data = await res.json();
+                if (res.ok && data && data.success) {
+                    loadPendingRequests();
+                } else {
+                    alert('Approve failed: ' + (data && data.error ? data.error : 'server error'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Request failed.');
+            }
+        }
+
+        async function denyLoginRequest(requestId) {
+            if (!confirm('Deny this login request?')) return;
+            try {
+                const res = await fetch('deny_request.php', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+                    body: 'request_id=' + encodeURIComponent(requestId)
+                });
+                const data = await res.json();
+                if (res.ok && data && data.success) {
+                    loadPendingRequests();
+                } else {
+                    alert('Deny failed: ' + (data && data.error ? data.error : 'server error'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Request failed.');
+            }
+        }
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/[&<>"']/g, (m) => ({
+                '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+            }[m]));
+        }
+        async function loadActiveSessions() {
+            const tbody = document.getElementById('activeSessionsBody');
+            const empty = document.getElementById('activeSessionsEmpty');
+            if (!tbody) return;
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Loading...</td></tr>';
+            empty.style.display = 'none';
+
+            try {
+                const res = await fetch('admin_list_active_sessions.php');
+                if (!res.ok) throw new Error('Server ' + res.status);
+                const data = await res.json();
+                tbody.innerHTML = '';
+                if (!Array.isArray(data) || data.length === 0) {
+                    empty.style.display = 'block';
+                    return;
+                }
+                data.forEach(r => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${r.session_id}</td>
+                        <td>${escapeHtml(r.student_name)}</td>
+                        <td>${escapeHtml(r.pc_id)}</td>
+                        <td>${escapeHtml(r.room)}</td>
+                        <td>${r.start_time || ''}</td>
+                        <td>${r.end_time || ''}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (e) {
+                console.error('Failed to load sessions', e);
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                empty.textContent = 'Failed to load sessions: ' + e.message;
+            }
+        }
+
+        // Load Extension Requests
+        async function loadExtensionRequests() {
+            const tbody = document.getElementById('extensionTableBody');
+            const empty = document.getElementById('extensionEmpty');
+            
+            if (!tbody) return;
+            
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">Loading...</td></tr>';
+            empty.style.display = 'none';
+
+            try {
+                const res = await fetch('get_extension_requests.php');
+                if (!res.ok) throw new Error('Server ' + res.status);
+                const data = await res.json();
+                
+                tbody.innerHTML = '';
+                
+                if (!Array.isArray(data) || data.length === 0) {
+                    empty.style.display = 'block';
+                    return;
+                }
+
+                data.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${row.id}</td>
+                        <td>${escapeHtml(row.student_name)}</td>
+                        <td>${escapeHtml(row.email)}</td>
+                        <td>${escapeHtml(row.computer_id)}</td>
+                        <td>${escapeHtml(row.room)}</td>
+                        <td>${row.additional_minutes} mins</td>
+                        <td>${row.created_at}</td>
+                        <td><div class="actions-cell">
+                            <button data-id="${row.id}" class="approve-btn">Approve</button>
+                            <button data-id="${row.id}" class="delete-btn">Deny</button>
+                        </div></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                tbody.querySelectorAll('.approve-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        btn.disabled = true; btn.textContent = 'Approving...';
+                        await approveExtensionRequest(btn.dataset.id).finally(() => { btn.disabled = false; btn.textContent = 'Approve'; });
+                    });
+                });
+                tbody.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        btn.disabled = true; btn.textContent = 'Denying...';
+                        await denyExtensionRequest(btn.dataset.id).finally(() => { btn.disabled = false; btn.textContent = 'Deny'; });
+                    });
+                });
+
+            } catch (err) {
+                console.error('Failed loading extensions', err);
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                empty.textContent = 'Failed to load extension requests: ' + err.message;
+            }
+        }
+
+        async function approveExtensionRequest(requestId) {
+            if (!confirm('Approve this extension request?')) return;
+            try {
+                const res = await fetch('approve_extension.php', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+                    body: 'request_id=' + encodeURIComponent(requestId)
+                });
+                const data = await res.json();
+                if (res.ok && data && data.success) {
+                    loadExtensionRequests();
+                } else {
+                    alert('Approve failed: ' + (data && data.error ? data.error : 'server error'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Request failed.');
+            }
+        }
+
+        async function denyExtensionRequest(requestId) {
+            if (!confirm('Deny this extension request?')) return;
+            try {
+                const res = await fetch('deny_extension.php', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+                    body: 'request_id=' + encodeURIComponent(requestId)
+                });
+                const data = await res.json();
+                if (res.ok && data && data.success) {
+                    loadExtensionRequests();
+                } else {
+                    alert('Deny failed: ' + (data && data.error ? data.error : 'server error'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Request failed.');
+            }
+        }
+
+        // Make loadPendingRequests accessible
+        window.loadPendingRequests = loadPendingRequests;
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="eme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <title>DVC Computer Laboratory</title>
+</head>
+<body>
+    <header>
+        <h1>
+            <img src="StudLogo.png" alt="Monitor Logo" class="logo">
+            DVC Computer Laboratory</h1>
+        <nav>
+            <ul>
+                <li><a href="eme.html">Dashboard</a></li>
+                <li><a href="studprof.html">User Profile</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button>Logout</button></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="status">
+            <h2>Welcome to DVC Computer Laboratory</h2>
+            <div class="status-boxes">
+                <div class="status-box">
+                    <p><i class="fas fa-user-circle"></i> Current Status</p>
+                    <hr>
+                    <p><span class="status-indicator inactive">&#x25CF;</span> Inactive</p>
+                </div>
+                <div class="status-box">
+                    <p><i class="fas fa-desktop"></i> Computers Available</p>
+                    <hr>
+                    <p>10</p>
+                </div>
+                <div class="status-box">
+                    <p><i class="fas fa-clock"></i> Your Usage</p>
+                    <hr>
+                    <p>3h 45m</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="computer-availability">
+            <h2>Computer Availability</h2>
+            <h3>Room A</h3>
+            <div class="computer-list">
+                <button>Pc 1</button>
+                <button>Pc 2</button>
+                <button>Pc 3</button>
+                <button>Pc 4</button>
+                <button>Pc 5</button>
+                <button>Pc 6</button>
+                <button>Pc 7</button>
+                <button>Pc 8</button>
+                <button>Pc 9</button>
+                <button>Pc 10</button>
+                <button>Pc 11</button>
+                <button>Pc 12</button>
+                <button>Pc 13</button>
+                <button>Pc 14</button>
+                <button>Pc 15</button>
+                <button>Pc 16</button>
+                <button>Pc 17</button>
+                <button>Pc 18</button>
+            </div>
+            <h3>Room B</h3>
+            <div class="computer-list">
+                <button>Pc 1</button>
+                <button>Pc 2</button>
+                <button>Pc 3</button>
+                <button>Pc 4</button>
+                <button>Pc 5</button>
+                <button>Pc 6</button>
+                <button>Pc 7</button>
+                <button>Pc 8</button>
+                <button>Pc 9</button>
+                <button>Pc 10</button>
+                <button>Pc 11</button>
+                <button>Pc 12</button>
+                <button>Pc 13</button>
+                <button>Pc 14</button>
+                <button>Pc 15</button>
+                <button>Pc 16</button>
+                <button>Pc 17</button>
+                <button>Pc 18</button>
+            </div>
+        </section>
+        
+        <section class="history">
+            <h2>History</h2>
+            <input type="text" id="searchHistory" placeholder="Search by date or activity..." />
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>PC Number</th>
+                        <th>Activity</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTable">
+                    <tr>
+                        <td>April 24, 2025</td>
+                        <td>PC 1</td>
+                        <td>Logged In</td>
+                        <td>3h 45m</td>
+                    </tr>
+                    <tr>
+                        <td>April 23, 2025</td>
+                        <td>PC 2</td>
+                        <td>Logged Out</td>
+                        <td>2h 30m</td>
+                    </tr>
+                    <tr>
+                        <td>April 22, 2025</td>
+                        <td>PC 3</td>
+                        <td>Logged In</td>
+                        <td>4h 15m</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section class="feedback">
+            <h2>Feedback</h2>
+            <textarea id="feedbackMessage" placeholder="Your Message"></textarea>
+            <button id="submitFeedback">Submit</button>
+            <p id="feedbackResponse" style="display: none;"></p> <!-- Message area -->
+        </section>
+
+    </main>
+    <script src="eme.js"></script>
+</body>
+</html>
